@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PranaOS Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans', sans-serif; }
+    body {
+      width: 100vw; height: 100vh; overflow: hidden; color: #fff;
+      background: url('/usr/share/backgrounds/bharatos/bharatos-wallpaper.png') center/cover no-repeat,
+                  linear-gradient(135deg, #0b2c73, #ff8c2b, #138808);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 56px 24px 32px;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; backdrop-filter: blur(18px);
+      background: rgba(8, 22, 58, 0.18); z-index: 0;
+    }
+    header, main, footer { position: relative; z-index: 2; text-align: center; }
+    #clock { font-size: 4.2rem; font-weight: 700; text-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+    #date { font-size: 1.2rem; margin-top: 4px; }
+    .tz { font-size: 0.82rem; opacity: 0.78; margin-top: 4px; }
+    .avatar {
+      width: 106px; height: 106px; border-radius: 50%; margin: 0 auto 12px;
+      border: 4px solid rgba(255,255,255,0.85); background: #dce8f9; color: #0c2b6e;
+      display: flex; align-items: center; justify-content: center; font-size: 2.4rem; font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .pill {
+      display: inline-block; margin: 8px 0 18px; padding: 4px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.88); color: #122449; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em;
+    }
+    form {
+      display: flex; align-items: center; gap: 8px; width: 340px; padding: 6px 8px 6px 16px;
+      border-radius: 16px; background: rgba(255,255,255,0.24); border: 1.5px solid rgba(255,255,255,0.45);
+      backdrop-filter: blur(22px);
+    }
+    input { flex: 1; background: transparent; border: none; color: #fff; font-size: 1rem; outline: none; }
+    input::placeholder { color: rgba(255,255,255,0.72); }
+    button.go {
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #ff9933, #f36b16); color: #fff; font-size: 1.1rem; font-weight: 700;
+    }
+    #err { min-height: 22px; margin-top: 10px; font-size: 0.84rem; color: #ffd4d4; }
+    .actions { display: flex; gap: 18px; justify-content: center; margin-top: 10px; }
+    .actions button {
+      border: none; background: transparent; color: rgba(255,255,255,0.86); cursor: pointer; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="clock">10:30 AM</div>
+    <div id="date">Loading...</div>
+    <div class="tz">IST (Indian Standard Time)</div>
+  </header>
+  <main>
+    <div id="avatar" class="avatar">B</div>
+    <div id="welcome" style="font-size:1.15rem;margin-bottom:4px;">Welcome</div>
+    <h1 style="font-size:1.6rem;">PranaOS</h1>
+    <div class="pill">MADE IN INDIA &bull; VAYU 1.0</div>
+    <form id="login-form">
+      <input id="pwd" type="password" placeholder="Enter password" autofocus required />
+      <button class="go" type="submit">&rarr;</button>
+    </form>
+    <div id="err"></div>
+    <div class="actions">
+      <button type="button" onclick="window.lightdm && lightdm.restart()">Restart</button>
+      <button type="button" onclick="window.lightdm && lightdm.shutdown()">Shut Down</button>
+    </div>
+  </main>
+  <footer style="font-size:0.8rem;opacity:0.78;">PranaOS 1.0 (Vayu) &bull; Raspberry Pi ARM64</footer>
+  <script>
+    function tick() {
+      const now = new Date();
+      document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+      }).format(now).toUpperCase();
+      document.getElementById('date').textContent = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'long', month: 'long', day: 'numeric'
+      }).format(now);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const activeUser = (window.lightdm && lightdm.users && lightdm.users[0])
+      ? lightdm.users[0]
+      : { name: 'bharat', display_name: 'BharatOS User' };
+    document.getElementById('welcome').textContent = 'Welcome, ' + (activeUser.display_name || activeUser.name);
+    document.getElementById('avatar').textContent = (activeUser.display_name || activeUser.name).charAt(0).toUpperCase();
+
+    window.authentication_complete = function () {
+      if (window.lightdm && lightdm.is_authenticated) {
+        lightdm.start_session_sync(lightdm.default_session || 'xfce');
+      } else {
+        document.getElementById('err').textContent = 'Incorrect password. Please try again.';
+        document.getElementById('pwd').value = '';
+      }
+    };
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('err').textContent = '';
+      if (window.lightdm) {
+        lightdm.authenticate(activeUser.name);
+        setTimeout(function () { lightdm.respond(document.getElementById('pwd').value); }, 120);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "DownloadDirectory": "${home}/Downloads",
+  "PromptForDownloadLocation": false,
+  "DefaultDownloadDirectory": "${home}/Downloads",
+  "HomepageLocation": "https://bharatos.in",
+  "RestoreOnStartup": 4
+}

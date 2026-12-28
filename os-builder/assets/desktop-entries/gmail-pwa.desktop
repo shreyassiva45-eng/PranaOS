@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gmail
+Comment=Google Mail (Isolated Standalone Desktop Web App)
+Exec=/usr/local/bin/prana-webapp gmail https://mail.google.com/mail/u/0/#inbox GmailPWA
+Icon=gmail
+Terminal=false
+Categories=Network;Email;
+StartupWMClass=GmailPWA
+StartupNotify=true

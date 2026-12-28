@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PranaOS — Made in India</title>
+  <link rel="stylesheet" href="/css/bharatos.css" />
+</head>
+<body class="prana-theme">
+  <!-- 1. PLYMOUTH BOOT SPLASH -->
+  <section id="boot-screen" class="screen active" aria-label="PranaOS Boot Screen">
+    <div class="wallpaper-canvas wallpaper-prana">
+      <div class="aurora aurora-saffron"></div>
+      <div class="aurora aurora-cyan"></div>
+      <div class="aurora aurora-emerald"></div>
+      <div class="prana-grid-sheen"></div>
+    </div>
+    <div class="boot-content">
+      <div id="boot-chakra" class="boot-chakra-spin"></div>
+      <h1 class="boot-title">PranaOS</h1>
+      <div class="made-in-india-pill">MADE IN INDIA &bull; VAYU 1.0</div>
+      <div class="boot-progress-track">
+        <div id="boot-progress-fill" class="boot-progress-fill"></div>
+      </div>
+      <p id="boot-status" class="boot-status">Awakening PranaOS ARM64 kernel &amp; PipeWire audio...</p>
+    </div>
+  </section>
+
+  <!-- 2. 11-PAGE FIRST-TIME USER SETUP (OOBE) -->
+  <section id="oobe-screen" class="screen" aria-label="PranaOS First-Time User Setup">
+    <div class="oobe-backdrop">
+      <div class="oobe-glow oobe-glow-1"></div>
+      <div class="oobe-glow oobe-glow-2"></div>
+      <div class="oobe-glow oobe-glow-3"></div>
+    </div>
+    <div class="oobe-card" role="dialog" aria-labelledby="oobe-heading">
+      <div class="oobe-topbar">
+        <div class="oobe-brand">
+          <span id="oobe-brand-icon" class="oobe-brand-icon"></span>
+          <span>PranaOS Setup</span>
+        </div>
+        <div class="oobe-step-dots" id="oobe-step-dots">
+          <span id="oobe-step-label" style="font-size:0.78rem;font-weight:600;color:#475569;margin-right:6px;">Page 1 of 11</span>
+        </div>
+      </div>
+
+      <div class="oobe-body">
+        <div class="oobe-left">
+          <div id="oobe-illustration" class="oobe-illustration"></div>
+          <p id="oobe-caption" class="oobe-caption">PranaOS 1.0 (Vayu) &bull; ARM64</p>
+        </div>
+
+        <div class="oobe-right">
+          <h2 id="oobe-heading" class="oobe-heading">Is this the right country or region?</h2>
+          <p id="oobe-subtext" class="oobe-subtext"></p>
+          <div id="oobe-step-content" class="oobe-step-content"></div>
+        </div>
+      </div>
+
+      <div class="oobe-footer">
+        <div class="oobe-footer-left">
+          <button id="oobe-back-btn" class="oobe-btn-ghost hidden" type="button">Back</button>
+          <button id="oobe-skip-btn" class="oobe-link-btn" type="button">Skip setup (Use demo)</button>
+        </div>
+        <div class="oobe-footer-right">
+          <button id="oobe-next-btn" class="oobe-btn-primary" type="button">Yes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. START / PASSWORD LOCK SCREEN -->
+  <section id="lock-screen" class="screen" aria-label="PranaOS Lock Screen">
+    <div class="wallpaper-canvas wallpaper-prana lock-wallpaper-blur" id="lock-wallpaper">
+      <div class="aurora aurora-saffron"></div>
+      <div class="aurora aurora-cyan"></div>
+      <div class="aurora aurora-emerald"></div>
+      <div class="prana-grid-sheen"></div>
+      <div id="lock-chakra-watermark" class="chakra-watermark"></div>
+    </div>
+
+    <div class="lock-container">
+      <header class="lock-clock-block">
+        <div id="lock-time" class="lock-time">10:30 AM</div>
+        <div id="lock-date" class="lock-date">Monday, December 28</div>
+        <div class="lock-tz">IST &bull; Indian Standard Time</div>
+      </header>
+
+      <main class="lock-center prana-lock-card">
+        <div class="lock-avatar-ring">
+          <div id="lock-avatar" class="lock-avatar"></div>
+        </div>
+        <div id="lock-welcome" class="lock-welcome">Welcome, Aarav Sharma</div>
+        <div class="lock-os-name">PranaOS</div>
+        <div class="made-in-india-pill">MADE IN INDIA</div>
+
+        <form id="lock-form" class="lock-password-form" autocomplete="off">
+          <div id="lock-input-group" class="lock-input-group">
+            <span class="lock-field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </span>
+            <input
+              id="lock-password-input"
+              type="password"
+              placeholder="Enter password (prana or 1234)"
+              aria-label="Password"
+              required
+            />
+            <button
+              id="lock-toggle-eye"
+              type="button"
+              class="lock-eye-btn"
+              title="Show or hide password"
+              aria-label="Show password"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <button id="lock-submit-btn" type="submit" class="lock-submit-btn" title="Unlock PranaOS" aria-label="Unlock">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div id="lock-error" class="lock-error" role="alert" aria-live="polite"></div>
+        </form>
+
+        <div class="lock-actions">
+          <button id="lock-btn-emergency" type="button" class="lock-action-link">Recovery</button>
+          <button id="lock-btn-switch" type="button" class="lock-action-link">User Setup</button>
+          <button id="lock-btn-restart" type="button" class="lock-action-link">Restart</button>
+          <button id="lock-btn-shutdown" type="button" class="lock-action-link">Shut Down</button>
+        </div>
+      </main>
+
+      <footer class="lock-footer-status">
+        <span class="status-icon-btn" title="Wi-Fi">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="20" r="1" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="status-icon-btn" title="Battery: 94%">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="17" height="10" rx="2"></rect>
+            <rect x="4.5" y="9.5" width="11" height="5" rx="0.8" fill="currentColor"></rect>
+            <line x1="22" y1="10" x2="22" y2="14" stroke-linecap="round"></line>
+          </svg>
+        </span>
+        <button id="lock-footer-power" type="button" class="status-icon-btn" title="Power options" aria-label="Power options">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            <line x1="12" y1="2" x2="12" y2="12"></line>
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 4. PRANAOS DESKTOP HOMEPAGE SCREEN -->
+  <section id="desktop-screen" class="screen" aria-label="PranaOS Desktop Homepage">
+    <div class="wallpaper-canvas wallpaper-prana" id="desktop-wallpaper">
+      <div class="aurora aurora-saffron"></div>
+      <div class="aurora aurora-cyan"></div>
+      <div class="aurora aurora-emerald"></div>
+      <div class="prana-grid-sheen"></div>
+      <div id="desktop-chakra-watermark" class="chakra-watermark desktop-watermark"></div>
+    </div>
+
+    <!-- Full-Width Spatial Frosted Top Menubar -->
+    <header class="prana-menubar">
+      <div class="menubar-left">
+        <button id="menubar-brand-btn" class="menubar-brand" type="button" title="Open PranaOS Apps">
+          <span id="menubar-logo" class="menubar-logo"></span>
+          <span>PranaOS</span>
+        </button>
+        <button class="menubar-link" type="button" data-quick-open="bharat-store">Prana Store</button>
+        <button class="menubar-link" type="button" data-quick-open="files">Files</button>
+        <button class="menubar-link" type="button" data-quick-open="gallery">Gallery</button>
+        <button class="menubar-link" type="button" data-quick-open="settings">Settings</button>
+      </div>
+
+      <div class="menubar-center">
+        <span id="desktop-clock" class="menubar-clock">10:32 AM IST</span>
+      </div>
+
+      <div class="menubar-right">
+        <button id="status-control-toggle" class="menubar-status-btn" type="button" title="Click for Control Center • Double-click for Wi-Fi">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="19.5" r="1" fill="currentColor"></circle>
+          </svg>
+          <span id="menubar-wifi-name" class="menubar-wifi-name">Wi-Fi</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg viewBox="0 0 24 24" width="18" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="16" height="12" rx="2"></rect>
+            <rect x="4.5" y="8.5" width="10" height="7" rx="0.6" fill="currentColor"></rect>
+            <line x1="21" y1="10" x2="21" y2="14" stroke-linecap="round"></line>
+          </svg>
+        </button>
+        <span id="status-flag" class="status-flag" title="PranaOS — Made in India"></span>
+        <button id="status-lock-btn" class="status-lock-btn" type="button" title="Lock Screen (Ctrl+L)" aria-label="Lock Screen">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Control Center / System Stats Popover -->
+    <aside id="control-center" class="control-center hidden" aria-label="PranaOS Control Center">
+      <div class="cc-header">
+        <div>
+          <div class="cc-title">PranaOS Control Center</div>
+          <div id="cc-board" class="cc-sub">Raspberry Pi 5 &bull; ARM64</div>
+        </div>
+        <button id="cc-lock-btn" class="cc-mini-btn" type="button">Lock</button>
+      </div>
+      <div class="cc-toggles">
+        <button id="cc-wifi-btn" class="cc-toggle active" type="button">
+          <span class="cc-toggle-label">Wi-Fi</span>
+          <span id="cc-wifi-sub" class="cc-toggle-sub">Scanning...</span>
+          <span style="font-size:0.64rem;opacity:0.78;margin-top:2px;">Double-click for nearby Wi-Fi</span>
+        </button>
+        <button id="cc-bt-btn" class="cc-toggle active" type="button">
+          <span class="cc-toggle-label">Bluetooth</span>
+          <span id="cc-bt-sub" class="cc-toggle-sub">Ready</span>
+          <span style="font-size:0.64rem;opacity:0.78;margin-top:2px;">Double-click for devices</span>
+        </button>
+      </div>
+      <div class="cc-footer-actions">
+        <button id="cc-open-wifi" class="cc-footer-btn" type="button">Nearby Wi-Fi &rarr;</button>
+        <button id="cc-open-bt" class="cc-footer-btn" type="button">Bluetooth Devices &rarr;</button>
+      </div>
+      <div class="cc-slider-row">
+        <label for="cc-volume">PipeWire Volume <span id="cc-volume-val">72%</span></label>
+        <input id="cc-volume" type="range" min="0" max="100" value="72" />
+      </div>
+      <div class="cc-stats-grid">
+        <div class="cc-stat">
+          <span class="cc-stat-label">CPU Load</span>
+          <strong id="cc-cpu">18%</strong>
+        </div>
+        <div class="cc-stat">
+          <span class="cc-stat-label">Memory</span>
+          <strong id="cc-ram">1.8 / 8 GB</strong>
+        </div>
+        <div class="cc-stat">
+          <span class="cc-stat-label">SoC Temp</span>
+          <strong id="cc-temp">45.0&deg;C</strong>
+        </div>
+      </div>
+      <div class="cc-footer-actions">
+        <button id="cc-settings-btn" class="cc-footer-btn" type="button">Settings</button>
+        <button id="cc-restart-btn" class="cc-footer-btn" type="button">Restart</button>
+      </div>
+    </aside>
+
+    <!-- Desktop Icons Grid -->
+    <div id="desktop-icons" class="desktop-icons" aria-label="Desktop Shortcuts"></div>
+
+    <!-- Multi-Window Stage -->
+    <div id="window-stage" class="window-stage"></div>
+
+    <!-- Start / App Grid Overlay -->
+    <div id="app-grid-overlay" class="app-grid-overlay hidden" role="dialog" aria-label="PranaOS Application Launcher">
+      <div class="app-grid-panel">
+        <div class="app-grid-header">
+          <div class="app-grid-brand">
+            <span id="grid-chakra-icon"></span>
+            <div>
+              <h3>PranaOS Applications</h3>
+              <p>All installed ARM64 apps, web apps &amp; games</p>
+            </div>
+          </div>
+          <input id="app-grid-search" type="search" placeholder="Search installed apps..." autocomplete="off" />
+        </div>
+        <div id="app-grid-items" class="app-grid-items"></div>
+        <div class="app-grid-footer">
+          <div id="app-grid-user" class="app-grid-user">Aarav Sharma</div>
+          <div class="app-grid-footer-btns">
+            <button id="grid-btn-store" type="button" class="grid-pill-btn">Open Prana Store</button>
+            <button id="grid-btn-lock" type="button" class="grid-pill-btn">Lock Screen</button>
+            <button id="grid-btn-close" type="button" class="grid-pill-btn">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Spatial Liquid-Glass Dock -->
+    <nav class="dock-wrapper" aria-label="Application Dock">
+      <div id="dock-bar" class="dock-bar"></div>
+    </nav>
+
+    <!-- Toast Notifications -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  </section>
+
+  <!-- 5. POWER / EMERGENCY MODAL OVERLAY -->
+  <div id="power-overlay" class="power-overlay hidden" role="dialog" aria-modal="true">
+    <div id="power-modal-card" class="power-modal-card"></div>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/wm.js"></script>
+  <script src="/js/oobe.js"></script>
+  <script src="/js/lockscreen.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/apps.js"></script>
+  <script src="/js/desktop.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

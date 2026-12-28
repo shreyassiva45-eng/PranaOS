@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=BharatOS
+Description=BharatOS — Made in India Tricolor Glassmorphism Boot Splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/bharatos
+ScriptFile=/usr/share/plymouth/themes/bharatos/bharatos.script

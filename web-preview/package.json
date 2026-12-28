@@ -1,0 +1,12 @@
+{
+  "name": "pranaos-web-preview",
+  "version": "1.0.0",
+  "description": "PranaOS — Made in India Interactive Web Desktop, 11-Page Setup, Lock Screen & Prana Store",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

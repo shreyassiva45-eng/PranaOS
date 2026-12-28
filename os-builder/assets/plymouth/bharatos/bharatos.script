@@ -1,0 +1,38 @@
+# BharatOS Plymouth Boot Splash Script
+Window.SetBackgroundTopColor(0.04, 0.16, 0.43);
+Window.SetBackgroundBottomColor(0.06, 0.45, 0.12);
+
+wallpaper_image = Image("wallpaper.png");
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+scaled_bg = wallpaper_image.Scale(screen_w, screen_h);
+bg_sprite = Sprite(scaled_bg);
+bg_sprite.SetZ(-100);
+
+title_img = Image.Text("PranaOS", 1.0, 1.0, 1.0, 1.0, "Sans Bold 42");
+title_sprite = Sprite(title_img);
+title_sprite.SetPosition((screen_w - title_img.GetWidth()) / 2, screen_h * 0.42, 10);
+
+badge_img = Image.Text("MADE IN INDIA  •  VAYU 1.0 ARM64", 0.72, 0.94, 1.0, 0.95, "Sans Bold 16");
+badge_sprite = Sprite(badge_img);
+badge_sprite.SetPosition((screen_w - badge_img.GetWidth()) / 2, screen_h * 0.51, 10);
+
+status_sprite = Sprite();
+status_sprite.SetZ(10);
+
+fun boot_progress_callback(duration, progress) {
+    pct = Math.Int(progress * 100);
+    msg = Image.Text("Awakening PranaOS... " + pct + "%", 0.95, 0.97, 1.0, 0.85, "Sans 13");
+    status_sprite.SetImage(msg);
+    status_sprite.SetPosition((screen_w - msg.GetWidth()) / 2, screen_h * 0.62, 10);
+}
+
+Plymouth.SetBootProgressFunction(boot_progress_callback);
+
+fun message_callback(text) {
+    msg = Image.Text(text, 0.95, 0.97, 1.0, 0.88, "Sans 13");
+    status_sprite.SetImage(msg);
+    status_sprite.SetPosition((screen_w - msg.GetWidth()) / 2, screen_h * 0.62, 10);
+}
+
+Plymouth.SetMessageFunction(message_callback);

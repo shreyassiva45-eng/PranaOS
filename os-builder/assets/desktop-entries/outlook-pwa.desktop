@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Microsoft Outlook
+Comment=Microsoft Outlook Email & Calendar (Isolated Standalone Desktop Web App)
+Exec=/usr/local/bin/prana-webapp outlook https://outlook.live.com/mail/0/ OutlookPWA
+Icon=outlook
+Terminal=false
+Categories=Network;Email;Calendar;
+StartupWMClass=OutlookPWA
+StartupNotify=true

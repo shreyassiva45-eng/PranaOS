@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Canva
+Comment=Canva Graphic Design Studio (Isolated Standalone Desktop Web App)
+Exec=/usr/local/bin/prana-webapp canva https://www.canva.com CanvaPWA
+Icon=canva
+Terminal=false
+Categories=Graphics;2DGraphics;
+StartupWMClass=CanvaPWA
+StartupNotify=true

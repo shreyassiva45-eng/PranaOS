@@ -1,0 +1,58 @@
+name: Build PranaOS ARM64 Image (.img + .iso)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'os-builder/**'
+      - '.github/workflows/build-bharatos-image.yml'
+
+jobs:
+  build-pranaos-arm64:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Free disk space on runner (needed for 8 GB ARM64 image + ISO)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate OS Builder Pipeline
+        run: python3 os-builder/scripts/validate-pipeline.py
+
+      - name: Register QEMU ARM64 binfmt handlers
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Install host cross-build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap qemu-user-static systemd-container parted \
+            dosfstools e2fsprogs squashfs-tools xorriso grub-efi-arm64-bin mtools \
+            librsvg2-bin rsync xz-utils
+
+      - name: Build pranaos-rpi-arm64.img and pranaos-arm64.iso
+        run: |
+          chmod +x os-builder/build.sh os-builder/chroot/*.sh os-builder/scripts/*.sh \
+            os-builder/assets/bin/*.sh os-builder/assets/minecraft/setup-minecraft-arm64.sh \
+            os-builder/bharat-store/bharat-store-helper.sh
+          sudo os-builder/build.sh
+
+      - name: Compress microSD image for download
+        run: |
+          xz -T0 -k os-builder/output/pranaos-rpi-arm64.img
+          ls -lh os-builder/output/
+
+      - name: Upload PranaOS ARM64 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pranaos-arm64-images
+          path: |
+            os-builder/output/pranaos-rpi-arm64.img.xz
+            os-builder/output/pranaos-rpi-arm64.img.sha256
+            os-builder/output/pranaos-arm64.iso
+            os-builder/output/pranaos-arm64.iso.sha256

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Minecraft: Java Edition
+Comment=Minecraft Java Edition via Prism Launcher (ARM64 OpenJDK 21 + Native LWJGL)
+Exec=/usr/local/bin/bharatos-setup-minecraft
+Icon=minecraft
+Terminal=false
+Categories=Game;AdventureGame;
+StartupWMClass=org.prismlauncher.PrismLauncher
+StartupNotify=true

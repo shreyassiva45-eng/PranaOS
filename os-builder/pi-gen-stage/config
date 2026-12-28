@@ -1,0 +1,13 @@
+# Upstream RPi-Distro/pi-gen ARM64 Configuration for PranaOS
+IMG_NAME="pranaos-rpi-arm64"
+RELEASE="bookworm"
+DEPLOY_COMPRESSION="xz"
+LOCALE_DEFAULT="en_IN.UTF-8"
+TARGET_HOSTNAME="pranaos"
+KEYBOARD_KEYMAP="in"
+KEYBOARD_LAYOUT="English (India)"
+TIMEZONE_DEFAULT="Asia/Kolkata"
+FIRST_USER_NAME="prana"
+FIRST_USER_PASS="prana"
+ENABLE_SSH=0
+STAGE_LIST="stage0 stage1 stage2 stage-pranaos"

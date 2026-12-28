@@ -1,0 +1,14 @@
+# Stage 3: Real Native Applications — Chromium, Flatpak, Java (OpenJDK 17/21), ARM64 LWJGL Native Libs, Media
+chromium
+flatpak
+gnome-software-plugin-flatpak
+openjdk-17-jre
+openjdk-21-jre
+libopenal1
+libglfw3
+libxrandr2
+libxi6
+libxtst6
+libxxf86vm1
+ristretto
+vlc

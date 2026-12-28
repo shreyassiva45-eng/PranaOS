@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bharat Store
+Comment=Install, update, and manage APT, Flatpak, AppImage, and Web Apps on PranaOS
+Exec=/usr/bin/bharat-store
+Icon=bharat-store
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true

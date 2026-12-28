@@ -1,0 +1,135 @@
+[
+  {
+    "id": "chromium",
+    "name": "Chromium Browser",
+    "category": "Browsers & Productivity",
+    "backend": "apt",
+    "package": "chromium",
+    "launch_cmd": "chromium",
+    "desktop_file": "/usr/share/applications/chromium-bharatos.desktop",
+    "description": "ARM64 web browser with Mesa VAAPI GPU acceleration and Widevine DRM."
+  },
+  {
+    "id": "firefox",
+    "name": "Mozilla Firefox ESR",
+    "category": "Browsers & Productivity",
+    "backend": "apt",
+    "package": "firefox-esr",
+    "launch_cmd": "firefox-esr",
+    "desktop_file": "/usr/share/applications/firefox-esr.desktop",
+    "description": "Fast, privacy-first web browser compiled natively for Debian ARM64."
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "category": "Design & Creativity",
+    "backend": "pwa",
+    "package": "canva-pwa",
+    "url": "https://www.canva.com",
+    "launch_cmd": "/usr/local/bin/prana-webapp canva https://www.canva.com CanvaPWA",
+    "desktop_file": "/usr/share/applications/canva-pwa.desktop",
+    "description": "Standalone Canva graphic design desktop web application with isolated profile."
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "category": "Browsers & Productivity",
+    "backend": "pwa",
+    "package": "gmail-pwa",
+    "url": "https://mail.google.com/mail/u/0/#inbox",
+    "launch_cmd": "/usr/local/bin/prana-webapp gmail https://mail.google.com/mail/u/0/#inbox GmailPWA",
+    "desktop_file": "/usr/share/applications/gmail-pwa.desktop",
+    "description": "Isolated standalone Gmail desktop web application powered by Chromium."
+  },
+  {
+    "id": "outlook",
+    "name": "Microsoft Outlook",
+    "category": "Browsers & Productivity",
+    "backend": "pwa",
+    "package": "outlook-pwa",
+    "url": "https://outlook.live.com/mail/0/",
+    "launch_cmd": "/usr/local/bin/prana-webapp outlook https://outlook.live.com/mail/0/ OutlookPWA",
+    "desktop_file": "/usr/share/applications/outlook-pwa.desktop",
+    "description": "Isolated standalone Microsoft Outlook email & calendar desktop web app."
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft: Java Edition (Prism Launcher)",
+    "category": "Games",
+    "backend": "flatpak",
+    "package": "org.prismlauncher.PrismLauncher",
+    "launch_cmd": "/usr/local/bin/bharatos-setup-minecraft",
+    "desktop_file": "/usr/share/applications/minecraft-java.desktop",
+    "description": "Native ARM64 Minecraft Java Edition via Prism Launcher, OpenJDK 21, and native LWJGL."
+  },
+  {
+    "id": "supertuxkart",
+    "name": "SuperTuxKart",
+    "category": "Games",
+    "backend": "apt",
+    "package": "supertuxkart",
+    "launch_cmd": "supertuxkart",
+    "desktop_file": "/usr/share/applications/supertuxkart.desktop",
+    "description": "3D open-source arcade kart racing game with Mesa Vulkan/OpenGL acceleration."
+  },
+  {
+    "id": "retroarch",
+    "name": "RetroArch",
+    "category": "Games",
+    "backend": "flatpak",
+    "package": "org.libretro.RetroArch",
+    "launch_cmd": "flatpak run org.libretro.RetroArch",
+    "desktop_file": "/var/lib/flatpak/exports/share/applications/org.libretro.RetroArch.desktop",
+    "description": "Multi-system retro gaming frontend with Bluetooth gamepad support."
+  },
+  {
+    "id": "steamlink",
+    "name": "Steam Link",
+    "category": "Games",
+    "backend": "apt",
+    "package": "steamlink",
+    "launch_cmd": "steamlink",
+    "desktop_file": "/usr/share/applications/steamlink.desktop",
+    "description": "Stream your PC Steam library directly to your Raspberry Pi over LAN/Wi-Fi."
+  },
+  {
+    "id": "libreoffice",
+    "name": "LibreOffice Suite",
+    "category": "Browsers & Productivity",
+    "backend": "apt",
+    "package": "libreoffice",
+    "launch_cmd": "libreoffice",
+    "desktop_file": "/usr/share/applications/libreoffice-startcenter.desktop",
+    "description": "Full office suite (Writer, Calc, Impress) with Indian regional language fonts."
+  },
+  {
+    "id": "gimp",
+    "name": "GIMP Image Editor",
+    "category": "Design & Creativity",
+    "backend": "flatpak",
+    "package": "org.gimp.GIMP",
+    "launch_cmd": "flatpak run org.gimp.GIMP",
+    "desktop_file": "/var/lib/flatpak/exports/share/applications/org.gimp.GIMP.desktop",
+    "description": "Professional open-source image retouching and graphic design suite."
+  },
+  {
+    "id": "vlc",
+    "name": "VLC Media Player",
+    "category": "Design & Creativity",
+    "backend": "apt",
+    "package": "vlc",
+    "launch_cmd": "vlc",
+    "desktop_file": "/usr/share/applications/vlc.desktop",
+    "description": "Play virtually every audio and video codec with hardware decoding."
+  },
+  {
+    "id": "vscode",
+    "name": "Visual Studio Code (VSCodium Flatpak)",
+    "category": "Developer Tools",
+    "backend": "flatpak",
+    "package": "com.vscodium.codium",
+    "launch_cmd": "flatpak run com.vscodium.codium",
+    "desktop_file": "/var/lib/flatpak/exports/share/applications/com.vscodium.codium.desktop",
+    "description": "ARM64 open-source build of Visual Studio Code via Flathub."
+  }
+]

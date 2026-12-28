@@ -1,0 +1,17 @@
+# Runtime & personal user data (do not push to GitHub)
+web-preview/data/
+node_modules/
+
+# OS image build scratch & output artifacts
+os-builder/work/
+os-builder/output/
+*.img
+*.img.xz
+*.iso
+*.sha256
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
